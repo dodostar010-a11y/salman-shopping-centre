@@ -1,34 +1,35 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salman Shopping Centre</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
-header{background:#b51226;color:white;text-align:center;padding:22px 12px}
+body{margin:0;font-family:Arial,sans-serif;color:#222;background:#fff}
+header{background:#b51226;color:white;text-align:center;padding:24px 12px}
 header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-nav{background:#171717;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-button{cursor:pointer;border:0;border-radius:6px;padding:10px 14px}
-.lang{background:white;color:#b51226;font-weight:bold;margin-top:12px}
-.hero{text-align:center;padding:35px 15px;background:#f8eeee}
-.hero h2{color:#b51226;font-size:26px}
-.products{padding:20px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{border:1px solid #eee;border-radius:10px;padding:12px;text-align:center;box-shadow:0 2px 7px #ddd}
-.photo{font-size:65px;background:#f7f7f7;padding:18px;border-radius:8px}
-.card h3{font-size:17px;margin:12px 0 7px}
-.price{color:#b51226;font-weight:bold;font-size:17px}
-select{width:100%;padding:9px;margin:7px 0;border:1px solid #ddd;border-radius:6px}
-.add{background:#b51226;color:white;width:100%;font-weight:bold}
+header p{margin:8px}
+nav{background:#171717;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px}
+button{cursor:pointer;border:0;border-radius:6px;padding:11px}
+.lang{background:white;color:#b51226;font-weight:bold}
+.hero{text-align:center;padding:45px 15px;background:#f8eeee}
+.hero h2{font-size:28px;color:#b51226}
+.section-title{text-align:center;color:#b51226;margin:30px 0 10px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px}
+.card{border:1px solid #eee;border-radius:10px;padding:10px;text-align:center;box-shadow:0 2px 8px #ddd}
+.card img{width:100%;height:230px;object-fit:cover;border-radius:8px}
+.card h3{font-size:16px}
+.price{color:#b51226;font-weight:bold;font-size:18px}
+select{width:100%;padding:9px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
+.add{width:100%;background:#b51226;color:white;font-weight:bold}
 .cart{margin:15px;padding:18px;background:#f7f7f7;border-radius:10px}
 .cart h2{color:#b51226}
-.order{background:#168b45;color:white;width:100%;font-size:16px;font-weight:bold}
-footer{background:#171717;color:white;text-align:center;padding:20px;margin-top:20px}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
+.order{width:100%;background:#168b45;color:white;font-weight:bold;font-size:16px}
+footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:25px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}.card img{height:330px}}
 </style>
 </head>
 <body>
@@ -46,75 +47,84 @@ footer{background:#171717;color:white;text-align:center;padding:20px;margin-top:
 <a href="#cart" id="navCart">My Cart</a>
 </nav>
 
-<section class="hero">
+<div class="hero">
 <h2 id="welcome">Welcome to Our Store!</h2>
-<p id="sub">Discover fashion for everyone at great prices.</p>
-</section>
-
-<h2 id="men" style="text-align:center;color:#b51226">Men's Fashion</h2>
-<div class="products">
-<div class="card">
-<div class="photo">👕</div>
-<h3 class="productName" data-en="Men's T-Shirt" data-ar="تيشيرت رجالي">Men's T-Shirt</h3>
-<p class="price">SAR 49</p>
-<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<button class="add" onclick="add(this,49)">Add to Cart</button>
-</div>
-<div class="card">
-<div class="photo">👔</div>
-<h3 class="productName" data-en="Men's Shirt" data-ar="قميص رجالي">Men's Shirt</h3>
-<p class="price">SAR 79</p>
-<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<button class="add" onclick="add(this,79)">Add to Cart</button>
-</div>
+<p id="sub">Discover the latest fashion for everyone.</p>
 </div>
 
-<h2 id="women" style="text-align:center;color:#b51226">Women's Fashion</h2>
+<h2 class="section-title" id="men">Men's Fashion</h2>
 <div class="products">
+
 <div class="card">
-<div class="photo">👗</div>
-<h3 class="productName" data-en="Women's Dress" data-ar="فستان نسائي">Women's Dress</h3>
+<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="Men's fashion model">
+<h3 data-en="Men's Casual Outfit" data-ar="ملابس رجالية كاجوال">Men's Casual Outfit</h3>
 <p class="price">SAR 99</p>
 <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
 <button class="add" onclick="add(this,99)">Add to Cart</button>
 </div>
+
 <div class="card">
-<div class="photo">🧕</div>
-<h3 class="productName" data-en="Women's Abaya" data-ar="عباية نسائية">Women's Abaya</h3>
+<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85" alt="Men's clothing">
+<h3 data-en="Men's T-Shirt" data-ar="تيشيرت رجالي">Men's T-Shirt</h3>
+<p class="price">SAR 49</p>
+<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<button class="add" onclick="add(this,49)">Add to Cart</button>
+</div>
+
+</div>
+
+<h2 class="section-title" id="women">Women's Fashion</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion model">
+<h3 data-en="Women's Fashion Dress" data-ar="فستان نسائي">Women's Fashion Dress</h3>
 <p class="price">SAR 129</p>
 <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
 <button class="add" onclick="add(this,129)">Add to Cart</button>
 </div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion">
+<h3 data-en="Women's Casual Wear" data-ar="ملابس نسائية كاجوال">Women's Casual Wear</h3>
+<p class="price">SAR 89</p>
+<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<button class="add" onclick="add(this,89)">Add to Cart</button>
 </div>
 
-<h2 id="kids" style="text-align:center;color:#b51226">Kids' Fashion</h2>
-<div class="products">
-<div class="card">
-<div class="photo">🧒</div>
-<h3 class="productName" data-en="Kids' T-Shirt" data-ar="تيشيرت أطفال">Kids' T-Shirt</h3>
-<p class="price">SAR 35</p>
-<select class="size"><option>2-3 Years</option><option>4-5 Years</option><option>6-7 Years</option><option>8-10 Years</option></select>
-<button class="add" onclick="add(this,35)">Add to Cart</button>
 </div>
+
+<h2 class="section-title" id="kids">Kids' Fashion</h2>
+<div class="products">
+
 <div class="card">
-<div class="photo">👖</div>
-<h3 class="productName" data-en="Kids' Jeans" data-ar="جينز أطفال">Kids' Jeans</h3>
+<img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85" alt="Kids fashion models">
+<h3 data-en="Kids' Fashion Outfit" data-ar="ملابس أطفال">Kids' Fashion Outfit</h3>
 <p class="price">SAR 59</p>
 <select class="size"><option>2-3 Years</option><option>4-5 Years</option><option>6-7 Years</option><option>8-10 Years</option></select>
 <button class="add" onclick="add(this,59)">Add to Cart</button>
 </div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=85" alt="Children's clothing">
+<h3 data-en="Kids' Casual Clothes" data-ar="ملابس أطفال كاجوال">Kids' Casual Clothes</h3>
+<p class="price">SAR 45</p>
+<select class="size"><option>2-3 Years</option><option>4-5 Years</option><option>6-7 Years</option><option>8-10 Years</option></select>
+<button class="add" onclick="add(this,45)">Add to Cart</button>
+</div>
+
 </div>
 
 <section class="cart" id="cart">
 <h2 id="cartTitle">🛒 My Shopping Cart</h2>
 <div id="items">Your cart is empty.</div>
 <h3 id="total">Total: SAR 0</h3>
-<button class="order" onclick="orderWhatsApp()" id="orderBtn">Order on WhatsApp</button>
+<button class="order" id="orderBtn" onclick="orderWhatsApp()">Order on WhatsApp</button>
 </section>
 
 <footer>
-<p>Salman Shopping Centre</p>
-<p>Thank you for shopping with us ❤️</p>
+<h3>Salman Shopping Centre</h3>
+<p id="footerText">Thank you for shopping with us ❤️</p>
 </footer>
 
 <script>
@@ -123,20 +133,20 @@ let arabic=false;
 
 function add(btn,price){
 let card=btn.parentElement;
-let name=card.querySelector(".productName").textContent;
+let name=card.querySelector("h3").textContent;
 let size=card.querySelector(".size").value;
 cart.push({name,size,price});
 renderCart();
-alert(arabic?"تمت إضافة المنتج إلى السلة":"Product added to cart!");
+alert(arabic?"تمت إضافة المنتج":"Product added to cart!");
 }
 
 function renderCart(){
 let box=document.getElementById("items");
 box.innerHTML="";
-let total=0;
 if(cart.length===0){
 box.textContent=arabic?"السلة فارغة":"Your cart is empty.";
 }
+let total=0;
 cart.forEach((item,i)=>{
 total+=item.price;
 let p=document.createElement("p");
@@ -151,9 +161,14 @@ document.getElementById("total").textContent=(arabic?"المجموع: ":"Total: 
 }
 
 function orderWhatsApp(){
-if(cart.length===0){alert(arabic?"السلة فارغة":"Your cart is empty");return;}
+if(cart.length===0){
+alert(arabic?"السلة فارغة":"Your cart is empty");
+return;
+}
 let message="Hello, I want to order:\n";
-cart.forEach(item=>message+=item.name+" - Size: "+item.size+" - SAR "+item.price+"\n");
+cart.forEach(item=>{
+message+=item.name+" - Size: "+item.size+" - SAR "+item.price+"\n";
+});
 message+="Total: SAR "+cart.reduce((sum,item)=>sum+item.price,0);
 window.open("https://wa.me/966570353472?text="+encodeURIComponent(message),"_blank");
 }
@@ -165,7 +180,7 @@ document.documentElement.dir=arabic?"rtl":"ltr";
 document.querySelector(".lang").textContent=arabic?"English":"العربية";
 document.getElementById("tagline").textContent=arabic?"أزياء لجميع أفراد العائلة":"Fashion for the Whole Family";
 document.getElementById("welcome").textContent=arabic?"مرحباً بكم في متجرنا!":"Welcome to Our Store!";
-document.getElementById("sub").textContent=arabic?"اكتشفوا الأزياء للجميع بأسعار رائعة":"Discover fashion for everyone at great prices.";
+document.getElementById("sub").textContent=arabic?"اكتشفوا أحدث الأزياء للجميع":"Discover the latest fashion for everyone.";
 document.getElementById("navMen").textContent=arabic?"رجال":"Men";
 document.getElementById("navWomen").textContent=arabic?"نساء":"Women";
 document.getElementById("navKids").textContent=arabic?"أطفال":"Kids";
@@ -175,8 +190,13 @@ document.getElementById("women").textContent=arabic?"أزياء النساء":"W
 document.getElementById("kids").textContent=arabic?"أزياء الأطفال":"Kids' Fashion";
 document.getElementById("cartTitle").textContent=arabic?"🛒 سلة التسوق":"🛒 My Shopping Cart";
 document.getElementById("orderBtn").textContent=arabic?"اطلب عبر واتساب":"Order on WhatsApp";
-document.querySelectorAll(".productName").forEach(el=>el.textContent=el.dataset[arabic?"ar":"en"]);
-document.querySelectorAll(".add").forEach(el=>el.textContent=arabic?"أضف إلى السلة":"Add to Cart");
+document.getElementById("footerText").textContent=arabic?"شكراً لتسوقكم معنا ❤️":"Thank you for shopping with us ❤️";
+document.querySelectorAll(".card h3").forEach(el=>{
+el.textContent=el.dataset[arabic?"ar":"en"];
+});
+document.querySelectorAll(".add").forEach(el=>{
+el.textContent=arabic?"أضف إلى السلة":"Add to Cart";
+});
 renderCart();
 }
 </script>
