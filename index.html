@@ -1,204 +1,203 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salman Shopping Centre</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#222;background:#fff}
-header{background:#b51226;color:white;text-align:center;padding:24px 12px}
-header h1{margin:0;font-size:27px}
-header p{margin:8px}
-nav{background:#171717;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px}
-button{cursor:pointer;border:0;border-radius:6px;padding:11px}
-.lang{background:white;color:#b51226;font-weight:bold}
-.hero{text-align:center;padding:45px 15px;background:#f8eeee}
-.hero h2{font-size:28px;color:#b51226}
-.section-title{text-align:center;color:#b51226;margin:30px 0 10px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px}
-.card{border:1px solid #eee;border-radius:10px;padding:10px;text-align:center;box-shadow:0 2px 8px #ddd}
-.card img{width:100%;height:230px;object-fit:cover;border-radius:8px}
-.card h3{font-size:16px}
-.price{color:#b51226;font-weight:bold;font-size:18px}
-select{width:100%;padding:9px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
-.add{width:100%;background:#b51226;color:white;font-weight:bold}
-.cart{margin:15px;padding:18px;background:#f7f7f7;border-radius:10px}
-.cart h2{color:#b51226}
-.order{width:100%;background:#168b45;color:white;font-weight:bold;font-size:16px}
+body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f7f7f7}
+.top{background:#b51226;color:white;padding:12px 4%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:bold}
+header{background:white;padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:bold;color:#b51226}
+.logo span{display:block;color:#111;font-size:17px}
+.search{display:flex;flex:1;max-width:450px}
+.search input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px 0 0 8px;font-size:15px}
+.search button{background:#b51226;color:white;border:0;padding:12px 20px;font-size:18px}
+button{cursor:pointer}
+.carttop{font-weight:bold;font-size:18px}
+nav{background:#171717;padding:15px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#ff5265}
+.hero{min-height:260px;background:linear-gradient(90deg,#fff 0%,#fff8f8dd 48%,#00000010),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;display:flex;align-items:center;padding:35px 5%}
+.hero h1{font-size:38px;color:#b51226;margin:0 0 10px}
+.hero p{font-size:21px;font-weight:bold}
+.primary{background:#b51226;color:white;border:0;border-radius:25px;padding:13px 28px;font-size:16px;font-weight:bold}
+.categories,.products-section{padding:25px 3%}
+.heading{font-size:25px;color:#b51226;border-bottom:3px solid #b51226;padding-bottom:10px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.category{background:white;padding:22px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd;text-decoration:none;color:#222;font-weight:bold}
+.category .emoji{font-size:35px;display:block;margin-bottom:10px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid #eee;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px;box-shadow:0 2px 8px #ddd}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{font-size:16px;margin:10px 5px}
+.price{color:#b51226;font-size:19px;font-weight:bold}
+.old{color:#888;text-decoration:line-through;font-size:13px}
+.card select{padding:7px;border:1px solid #ccc;border-radius:5px;margin:7px}
+.add{display:block;width:90%;margin:5px auto;background:#b51226;color:white;border:0;padding:11px;border-radius:7px;font-weight:bold}
+.cartbox{background:white;margin:20px 3%;padding:18px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.cartitem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;gap:10px}
+.remove{color:#b51226;border:0;background:none;font-size:20px}
+.total{font-size:23px;font-weight:bold;color:#b51226;text-align:right;padding:15px 0}
+.whatsapp{width:100%;padding:15px;background:#08ae50;color:white;border:0;border-radius:8px;font-size:18px;font-weight:bold}
 footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:25px}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}.card img{height:330px}}
+@media(max-width:700px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .card img{height:145px}
+ .hero h1{font-size:27px}
+ .hero{min-height:220px}
+ header{justify-content:center;text-align:center}
+ .search{min-width:100%}
+ nav{gap:15px}
+}
 </style>
 </head>
 <body>
 
+<div class="top">
+<span>🚚 Free Delivery in Saudi Arabia</span>
+<span>👑 Best Quality | Best Prices</span>
+<span>☎ +966 5XX XXX XXX</span>
+</div>
+
 <header>
-<h1>Salman Shopping Centre</h1>
-<p id="tagline">Fashion for the Whole Family</p>
-<button class="lang" onclick="toggleLang()">العربية</button>
+<div class="logo">🛍️ Salman <span>Shopping Centre</span></div>
+<div class="search">
+<input id="search" placeholder="Search for products..." oninput="render()">
+<button onclick="render()">🔍</button>
+</div>
+<button class="primary" onclick="toggleLanguage()">English / العربية</button>
+<div class="carttop">🛒 My Cart (<span id="count">0</span>)</div>
 </header>
 
 <nav>
-<a href="#men" id="navMen">Men</a>
-<a href="#women" id="navWomen">Women</a>
-<a href="#kids" id="navKids">Kids</a>
-<a href="#cart" id="navCart">My Cart</a>
+<a href="#">⌂ Home</a>
+<a href="#men">👔 Men</a>
+<a href="#women">👗 Women</a>
+<a href="#kids">🧒 Kids</a>
+<a href="#all">🏷️ Offers</a>
+<a href="#cart">🛒 Cart</a>
 </nav>
 
-<div class="hero">
-<h2 id="welcome">Welcome to Our Store!</h2>
-<p id="sub">Discover the latest fashion for everyone.</p>
+<section class="hero">
+<div>
+<h1>Salman Shopping Centre</h1>
+<p>Fashion for the Whole Family</p>
+<p>Shop Smart • Look Great • Live Better</p>
+<button class="primary" onclick="document.getElementById('all').scrollIntoView()">Shop Now →</button>
 </div>
+</section>
 
-<h2 class="section-title" id="men">Men's Fashion</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="Men's fashion model">
-<h3 data-en="Men's Casual Outfit" data-ar="ملابس رجالية كاجوال">Men's Casual Outfit</h3>
-<p class="price">SAR 99</p>
-<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<button class="add" onclick="add(this,99)">Add to Cart</button>
+<section class="categories">
+<h2 class="heading">Shop By Category</h2>
+<div class="category-grid">
+<a class="category" href="#men"><span class="emoji">👔</span>Men's Fashion</a>
+<a class="category" href="#women"><span class="emoji">👗</span>Women's Fashion</a>
+<a class="category" href="#kids"><span class="emoji">🧒</span>Kids Fashion</a>
+<a class="category" href="#all"><span class="emoji">📱</span>Electronics</a>
+<a class="category" href="#all"><span class="emoji">⌚</span>Watches</a>
+<a class="category" href="#all"><span class="emoji">🌸</span>Perfumes</a>
+<a class="category" href="#all"><span class="emoji">👟</span>Shoes & Bags</a>
+<a class="category" href="#all"><span class="emoji">💄</span>Beauty</a>
+<a class="category" href="#all"><span class="emoji">🏠</span>Home & Kitchen</a>
+<a class="category" href="#all"><span class="emoji">⚽</span>Sports</a>
+<a class="category" href="#all"><span class="emoji">🧸</span>Toys & Games</a>
+<a class="category" href="#all"><span class="emoji">🍼</span>Baby Products</a>
 </div>
+</section>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85" alt="Men's clothing">
-<h3 data-en="Men's T-Shirt" data-ar="تيشيرت رجالي">Men's T-Shirt</h3>
-<p class="price">SAR 49</p>
-<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<button class="add" onclick="add(this,49)">Add to Cart</button>
-</div>
+<section class="products-section" id="all">
+<h2 class="heading">⭐ Featured Products</h2>
+<div class="products" id="productList"></div>
+</section>
 
-</div>
-
-<h2 class="section-title" id="women">Women's Fashion</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion model">
-<h3 data-en="Women's Fashion Dress" data-ar="فستان نسائي">Women's Fashion Dress</h3>
-<p class="price">SAR 129</p>
-<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<button class="add" onclick="add(this,129)">Add to Cart</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion">
-<h3 data-en="Women's Casual Wear" data-ar="ملابس نسائية كاجوال">Women's Casual Wear</h3>
-<p class="price">SAR 89</p>
-<select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<button class="add" onclick="add(this,89)">Add to Cart</button>
-</div>
-
-</div>
-
-<h2 class="section-title" id="kids">Kids' Fashion</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85" alt="Kids fashion models">
-<h3 data-en="Kids' Fashion Outfit" data-ar="ملابس أطفال">Kids' Fashion Outfit</h3>
-<p class="price">SAR 59</p>
-<select class="size"><option>2-3 Years</option><option>4-5 Years</option><option>6-7 Years</option><option>8-10 Years</option></select>
-<button class="add" onclick="add(this,59)">Add to Cart</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=85" alt="Children's clothing">
-<h3 data-en="Kids' Casual Clothes" data-ar="ملابس أطفال كاجوال">Kids' Casual Clothes</h3>
-<p class="price">SAR 45</p>
-<select class="size"><option>2-3 Years</option><option>4-5 Years</option><option>6-7 Years</option><option>8-10 Years</option></select>
-<button class="add" onclick="add(this,45)">Add to Cart</button>
-</div>
-
-</div>
-
-<section class="cart" id="cart">
-<h2 id="cartTitle">🛒 My Shopping Cart</h2>
-<div id="items">Your cart is empty.</div>
-<h3 id="total">Total: SAR 0</h3>
-<button class="order" id="orderBtn" onclick="orderWhatsApp()">Order on WhatsApp</button>
+<section class="cartbox" id="cart">
+<h2 class="heading">🛒 My Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div class="total">Total: SAR <span id="total">0</span></div>
+<button class="whatsapp" onclick="orderWhatsApp()">☘ Order on WhatsApp</button>
 </section>
 
 <footer>
-<h3>Salman Shopping Centre</h3>
-<p id="footerText">Thank you for shopping with us ❤️</p>
+<h3>Salman Shopping Centre ❤️</h3>
+<p>Secure Shopping | Easy Returns | Customer Support</p>
+<p>Thank you for shopping with us!</p>
 </footer>
 
 <script>
+const products=[
+{id:1,name:"Men's Casual Shirt",cat:"men",price:79,old:99,img:"https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?w=500"},
+{id:2,name:"Men's T-Shirt",cat:"men",price:49,old:69,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+{id:3,name:"Women's Fashion Dress",cat:"women",price:119,old:159,img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500"},
+{id:4,name:"Women's Handbag",cat:"women",price:89,old:110,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+{id:5,name:"Kids Hoodie",cat:"kids",price:49,old:59,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"},
+{id:6,name:"Girls Party Dress",cat:"kids",price:79,old:99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"},
+{id:7,name:"Smart Watch",cat:"electronics",price:99,old:139,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:8,name:"Headphones",cat:"electronics",price:69,old:89,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{id:9,name:"Classic Perfume",cat:"perfumes",price:59,old:79,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"},
+{id:10,name:"Sports Shoes",cat:"shoes",price:129,old:159,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:11,name:"Sunglasses",cat:"accessories",price:39,old:59,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"},
+{id:12,name:"Home Decor",cat:"home",price:89,old:119,img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500"}
+];
+
 let cart=[];
-let arabic=false;
-
-function add(btn,price){
-let card=btn.parentElement;
-let name=card.querySelector("h3").textContent;
-let size=card.querySelector(".size").value;
-cart.push({name,size,price});
-renderCart();
-alert(arabic?"تمت إضافة المنتج":"Product added to cart!");
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("productList").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
+<div class="card">
+<img src="${p.img}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">SAR ${p.price} <span class="old">SAR ${p.old}</span></div>
+<select id="size${p.id}">
+<option value="S">S</option><option value="M">M</option>
+<option value="L">L</option><option value="XL">XL</option>
+</select>
+<button class="add" onclick="addCart(${p.id})">🛒 Add to Cart</button>
+</div>`).join("");
 }
-
-function renderCart(){
-let box=document.getElementById("items");
-box.innerHTML="";
-if(cart.length===0){
-box.textContent=arabic?"السلة فارغة":"Your cart is empty.";
+function addCart(id){
+const p=products.find(x=>x.id===id);
+const size=document.getElementById("size"+id).value;
+cart.push({...p,size});
+updateCart();
 }
-let total=0;
-cart.forEach((item,i)=>{
-total+=item.price;
-let p=document.createElement("p");
-p.textContent=item.name+" | "+item.size+" | SAR "+item.price+" ";
-let remove=document.createElement("button");
-remove.textContent=arabic?"حذف":"Remove";
-remove.onclick=()=>{cart.splice(i,1);renderCart()};
-p.appendChild(remove);
-box.appendChild(p);
-});
-document.getElementById("total").textContent=(arabic?"المجموع: ":"Total: ")+"SAR "+total;
+function updateCart(){
+document.getElementById("count").textContent=cart.length;
+document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
+<div class="cartitem">
+<span>${p.name} (${p.size}) - SAR ${p.price}</span>
+<button class="remove" onclick="removeItem(${i})">✖</button>
+</div>`).join(""):"Your cart is empty.";
+document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price,0);
 }
+function removeItem(i){cart.splice(i,1);updateCart()}
 
 function orderWhatsApp(){
-if(cart.length===0){
-alert(arabic?"السلة فارغة":"Your cart is empty");
-return;
-}
-let message="Hello, I want to order:\n";
-cart.forEach(item=>{
-message+=item.name+" - Size: "+item.size+" - SAR "+item.price+"\n";
-});
-message+="Total: SAR "+cart.reduce((sum,item)=>sum+item.price,0);
-window.open("https://wa.me/966570353472?text="+encodeURIComponent(message),"_blank");
-}
+  if(!cart.length){
+    alert("Please add products to your cart first.");
+    return;
+  }
 
-function toggleLang(){
-arabic=!arabic;
-document.documentElement.lang=arabic?"ar":"en";
-document.documentElement.dir=arabic?"rtl":"ltr";
-document.querySelector(".lang").textContent=arabic?"English":"العربية";
-document.getElementById("tagline").textContent=arabic?"أزياء لجميع أفراد العائلة":"Fashion for the Whole Family";
-document.getElementById("welcome").textContent=arabic?"مرحباً بكم في متجرنا!":"Welcome to Our Store!";
-document.getElementById("sub").textContent=arabic?"اكتشفوا أحدث الأزياء للجميع":"Discover the latest fashion for everyone.";
-document.getElementById("navMen").textContent=arabic?"رجال":"Men";
-document.getElementById("navWomen").textContent=arabic?"نساء":"Women";
-document.getElementById("navKids").textContent=arabic?"أطفال":"Kids";
-document.getElementById("navCart").textContent=arabic?"سلتي":"My Cart";
-document.getElementById("men").textContent=arabic?"أزياء الرجال":"Men's Fashion";
-document.getElementById("women").textContent=arabic?"أزياء النساء":"Women's Fashion";
-document.getElementById("kids").textContent=arabic?"أزياء الأطفال":"Kids' Fashion";
-document.getElementById("cartTitle").textContent=arabic?"🛒 سلة التسوق":"🛒 My Shopping Cart";
-document.getElementById("orderBtn").textContent=arabic?"اطلب عبر واتساب":"Order on WhatsApp";
-document.getElementById("footerText").textContent=arabic?"شكراً لتسوقكم معنا ❤️":"Thank you for shopping with us ❤️";
-document.querySelectorAll(".card h3").forEach(el=>{
-el.textContent=el.dataset[arabic?"ar":"en"];
-});
-document.querySelectorAll(".add").forEach(el=>{
-el.textContent=arabic?"أضف إلى السلة":"Add to Cart";
-});
-renderCart();
+  let message = "Hello Salman Shopping Centre! I want to order:\n";
+
+  cart.forEach(p => {
+    message += p.name + " - " + p.size + " - SAR " + p.price + "\n";
+  });
+
+  message += "Total: SAR " + cart.reduce((s,p)=>s+p.price,0);
+
+  window.open(
+    "https://wa.me/966570353472?text=" + encodeURIComponent(message),
+    "_blank"
+  );
 }
+function toggleLanguage(){
+document.documentElement.dir=document.documentElement.dir==="rtl"?"ltr":"rtl";
+alert("Arabic layout direction changed. Product translations can be added next.");
+}
+render();
 </script>
 </body>
 </html>
