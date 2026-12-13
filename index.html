@@ -2,10 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta name="google-site-verification" content="vs9tMJ9J5V8q4e4nEWVgnKN7gf3R2__AoJitxLSk4n0" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salman Shopping Centre</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f7f7f7}
@@ -15,21 +17,20 @@ header{background:white;padding:15px 4%;display:flex;align-items:center;justify-
 .logo span{display:block;color:#111;font-size:17px}
 .search{display:flex;flex:1;max-width:450px}
 .search input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px 0 0 8px;font-size:15px}
-.search button{background:#b51226;color:white;border:0;padding:12px 20px;font-size:18px}
+.search button{background:#b51226;color:white;border:0;padding:12px 20px}
 button{cursor:pointer}
 .carttop{font-weight:bold;font-size:18px}
 nav{background:#171717;padding:15px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
-nav a:hover{color:#ff5265}
 .hero{min-height:260px;background:linear-gradient(90deg,#fff 0%,#fff8f8dd 48%,#00000010),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;display:flex;align-items:center;padding:35px 5%}
-.hero h1{font-size:38px;color:#b51226;margin:0 0 10px}
+.hero h1{font-size:38px;color:#b51226}
 .hero p{font-size:21px;font-weight:bold}
 .primary{background:#b51226;color:white;border:0;border-radius:25px;padding:13px 28px;font-size:16px;font-weight:bold}
 .categories,.products-section{padding:25px 3%}
 .heading{font-size:25px;color:#b51226;border-bottom:3px solid #b51226;padding-bottom:10px}
 .category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.category{background:white;padding:22px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd;text-decoration:none;color:#222;font-weight:bold}
-.category .emoji{font-size:35px;display:block;margin-bottom:10px}
+.category{background:white;padding:18px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.category img{width:100%;height:100px;object-fit:cover;border-radius:8px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:white;border:1px solid #eee;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px;box-shadow:0 2px 8px #ddd}
 .card img{width:100%;height:190px;object-fit:cover}
@@ -38,23 +39,26 @@ nav a:hover{color:#ff5265}
 .old{color:#888;text-decoration:line-through;font-size:13px}
 .card select{padding:7px;border:1px solid #ccc;border-radius:5px;margin:7px}
 .add{display:block;width:90%;margin:5px auto;background:#b51226;color:white;border:0;padding:11px;border-radius:7px;font-weight:bold}
+.add:disabled{background:#888}
 .cartbox{background:white;margin:20px 3%;padding:18px;border-radius:10px;box-shadow:0 2px 8px #ddd}
-.cartitem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;gap:10px}
+.cartitem{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ddd;gap:10px}
 .remove{color:#b51226;border:0;background:none;font-size:20px}
 .total{font-size:23px;font-weight:bold;color:#b51226;text-align:right;padding:15px 0}
 .whatsapp{width:100%;padding:15px;background:#08ae50;color:white;border:0;border-radius:8px;font-size:18px;font-weight:bold}
 footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:25px}
+.status{padding:12px;margin:12px 3%;background:#fff3cd;border-radius:8px}
 @media(max-width:700px){
- .products{grid-template-columns:repeat(2,1fr)}
- .card img{height:145px}
- .hero h1{font-size:27px}
- .hero{min-height:220px}
- header{justify-content:center;text-align:center}
- .search{min-width:100%}
- nav{gap:15px}
+.products{grid-template-columns:repeat(2,1fr)}
+.card img{height:145px}
+.hero h1{font-size:27px}
+.hero{min-height:220px}
+header{justify-content:center;text-align:center}
+.search{min-width:100%}
+nav{gap:15px}
 }
 </style>
 </head>
+
 <body>
 
 <div class="top">
@@ -65,7 +69,7 @@ footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:
 <header>
 <div class="logo">🛍️ Salman <span>Shopping Centre</span></div>
 <div class="search">
-<input id="search" placeholder="Search for products..." oninput="render()">
+<input id="search" placeholder="Search products..." oninput="render()">
 <button onclick="render()">🔍</button>
 </div>
 <button class="primary" onclick="toggleLanguage()">English / العربية</button>
@@ -74,10 +78,8 @@ footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:
 
 <nav>
 <a href="#">⌂ Home</a>
-<a href="#men">👔 Men</a>
-<a href="#women">👗 Women</a>
-<a href="#kids">🧒 Kids</a>
-<a href="#all">🏷️ Offers</a>
+<a href="#categories">👔 Categories</a>
+<a href="#all">🏷️ Products</a>
 <a href="#cart">🛒 Cart</a>
 </nav>
 
@@ -90,74 +92,21 @@ footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:
 </div>
 </section>
 
-<section class="categories">
-<h2>Shop By Categories</h2>
-
-<div class="categories" id="categories">
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Men Fashion">
-    <h3>Men's Fashion</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Women Fashion">
-    <h3>Women's Fashion</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600" alt="Kids Fashion">
-    <h3>Kids Fashion</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Electronics">
-    <h3>Electronics</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watches">
-    <h3>Watches</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Perfumes">
-    <h3>Perfumes</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Shoes">
-    <h3>Shoes & Bags</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty">
-    <h3>Beauty</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600" alt="Home Kitchen">
-    <h3>Home & Kitchen</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600" alt="Sports">
-    <h3>Sports</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600" alt="Toys">
-    <h3>Toys & Games</h3>
-  </div>
-
-  <div class="card">
-    <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600" alt="Baby Products">
-    <h3>Baby Products</h3>
+<section class="categories" id="categories">
+<h2 class="heading">Shop By Categories</h2>
+<div class="category-grid">
+<div class="category"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>Men's Fashion</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400"><h3>Women's Fashion</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=400"><h3>Kids Fashion</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"><h3>Electronics</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>Watches</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400"><h3>Perfumes</h3></div>
 </div>
 </section>
 
 <section class="products-section" id="all">
 <h2 class="heading">⭐ Featured Products</h2>
+<div id="message" class="status">Loading products...</div>
 <div class="products" id="productList"></div>
 </section>
 
@@ -165,7 +114,7 @@ footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:
 <h2 class="heading">🛒 My Shopping Cart</h2>
 <div id="cartItems">Your cart is empty.</div>
 <div class="total">Total: SAR <span id="total">0</span></div>
-<button class="whatsapp" onclick="orderWhatsApp()">☘ Order on WhatsApp</button>
+<button class="whatsapp" onclick="orderWhatsApp()">Order on WhatsApp</button>
 </section>
 
 <footer>
@@ -175,56 +124,134 @@ footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:
 </footer>
 
 <script>
-const products=[
-{id:1,name:"Men's Casual Shirt",cat:"men",price:79,old:99,img:"https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?w=500"},
-{id:2,name:"Men's T-Shirt",cat:"men",price:49,old:69,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
-{id:3,name:"Women's Fashion Dress",cat:"women",price:119,old:159,img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500"},
-{id:4,name:"Women's Handbag",cat:"women",price:89,old:110,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
-{id:5,name:"Kids Hoodie",cat:"kids",price:49,old:59,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"},
-{id:6,name:"Girls Party Dress",cat:"kids",price:79,old:99,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"},
-{id:7,name:"Smart Watch",cat:"electronics",price:99,old:139,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
-{id:8,name:"Headphones",cat:"electronics",price:69,old:89,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
-{id:9,name:"Classic Perfume",cat:"perfumes",price:59,old:79,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"},
-{id:10,name:"Sports Shoes",cat:"shoes",price:129,old:159,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-{id:11,name:"Sunglasses",cat:"accessories",price:39,old:59,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"},
-{id:12,name:"Home Decor",cat:"home",price:89,old:119,img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500"}
-];
+const SUPABASE_URL = "https://yufamlgqimqbtnqfrnhp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LKtBK0w7oF5OFKtObvLlyA_92o-jlq1";
 
-let cart=[];
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
-document.getElementById("productList").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
-<div class="card">
-<img src="${p.img}" alt="${p.name}">
-<h3>${p.name}</h3>
-<div class="price">SAR ${p.price} <span class="old">SAR ${p.old}</span></div>
-<select id="size${p.id}">
-<option value="S">S</option><option value="M">M</option>
-<option value="L">L</option><option value="XL">XL</option>
-</select>
-<button class="add" onclick="addCart(${p.id})">🛒 Add to Cart</button>
-</div>`).join("");
-}
-function addCart(id){
-const p=products.find(x=>x.id===id);
-const size=document.getElementById("size"+id).value;
-cart.push({...p,size});
-updateCart();
-}
-function updateCart(){
-document.getElementById("count").textContent=cart.length;
-document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
-<div class="cartitem">
-<span>${p.name} (${p.size}) - SAR ${p.price}</span>
-<button class="remove" onclick="removeItem(${i})">✖</button>
-</div>`).join(""):"Your cart is empty.";
-document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price,0);
-}
-function removeItem(i){cart.splice(i,1);updateCart()}
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-function orderWhatsApp(){
-  if(!cart.length){
-    alert("Please add products to your cart first.");
+let products = [];
+let cart = [];
+
+async function loadProducts() {
+  const message = document.getElementById("message");
+  message.textContent = "Loading products...";
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select("id,name,price,old_price,image_url,category,stock,description,is_active")
+      .eq("is_active", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    products = data || [];
+    render();
+
+    message.textContent = products.length
+      ? "Products loaded successfully!"
+      : "No active products found.";
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Error loading products: " + error.message +
+      ". Check your Supabase SELECT policy.";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function render() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const list = document.getElementById("productList");
+
+  const filtered = products.filter(p =>
+    String(p.name || "").toLowerCase().includes(q)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = "<p>No products found.</p>";
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => {
+    const soldOut = Number(p.stock) <= 0;
+    const old = p.old_price != null
+      ? `<span class="old">SAR ${escapeHTML(p.old_price)}</span>` : "";
+
+    return `
+      <div class="card">
+        ${p.image_url
+          ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}">`
+          : `<div style="height:145px;background:#eee;display:grid;place-items:center">No image</div>`}
+        <h3>${escapeHTML(p.name)}</h3>
+        <div class="price">SAR ${escapeHTML(p.price)} ${old}</div>
+        <p>${escapeHTML(p.category || "")}</p>
+        <p>Stock: ${Number(p.stock) || 0}</p>
+        ${p.description ? `<p>${escapeHTML(p.description)}</p>` : ""}
+        <select id="size${p.id}">
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+        <button class="add" ${soldOut ? "disabled" : ""}
+          onclick="addCart(${Number(p.id)})">
+          ${soldOut ? "Out of Stock" : "🛒 Add to Cart"}
+        </button>
+      </div>`;
+  }).join("");
+}
+
+function addCart(id) {
+  const p = products.find(x => Number(x.id) === id);
+  if (!p || Number(p.stock) <= 0) return;
+
+  const quantity = cart.filter(x => Number(x.id) === id).length;
+  if (quantity >= Number(p.stock)) {
+    alert("Available stock limit reached.");
+    return;
+  }
+
+  const size = document.getElementById("size" + id).value;
+  cart.push({...p, size});
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("count").textContent = cart.length;
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map((p,i) => `
+      <div class="cartitem">
+        <span>${escapeHTML(p.name)} (${escapeHTML(p.size)}) - SAR ${p.price}</span>
+        <button class="remove" onclick="removeItem(${i})">✖</button>
+      </div>
+    `).join("") : "Your cart is empty.";
+
+  document.getElementById("total").textContent =
+    cart.reduce((s,p) => s + Number(p.price), 0);
+}
+
+function removeItem(i) {
+  cart.splice(i,1);
+  updateCart();
+}
+
+function orderWhatsApp() {
+  if (!cart.length) {
+    alert("Please add products first.");
     return;
   }
 
@@ -234,18 +261,23 @@ function orderWhatsApp(){
     message += p.name + " - " + p.size + " - SAR " + p.price + "\n";
   });
 
-  message += "Total: SAR " + cart.reduce((s,p)=>s+p.price,0);
+  message += "Total: SAR " +
+    cart.reduce((s,p) => s + Number(p.price), 0);
 
   window.open(
-    "https://wa.me/966570353472?text=" + encodeURIComponent(message),
+    "https://wa.me/966570353472?text=" +
+    encodeURIComponent(message),
     "_blank"
   );
 }
-function toggleLanguage(){
-document.documentElement.dir=document.documentElement.dir==="rtl"?"ltr":"rtl";
-alert("Arabic layout direction changed. Product translations can be added next.");
+
+function toggleLanguage() {
+  document.documentElement.dir =
+    document.documentElement.dir === "rtl" ? "ltr" : "rtl";
 }
-render();
+
+loadProducts();
 </script>
+
 </body>
 </html>
