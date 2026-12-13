@@ -1,11 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salman Shopping Centre</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -13,23 +12,25 @@
 body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f7f7f7}
 .top{background:#b51226;color:white;padding:12px 4%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:bold}
 header{background:white;padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:bold;color:#b51226}
+.logo{font-size:27px;font-weight:bold;color:#b51226}
 .logo span{display:block;color:#111;font-size:17px}
-.search{display:flex;flex:1;max-width:450px}
-.search input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px 0 0 8px;font-size:15px}
-.search button{background:#b51226;color:white;border:0;padding:12px 20px}
+.search{display:flex;flex:1;max-width:400px}
+.search input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px 0 0 8px}
+.search button{background:#b51226;color:white;border:0;padding:12px}
 button{cursor:pointer}
-.carttop{font-weight:bold;font-size:18px}
+.primary{background:#b51226;color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:bold}
+.lang{display:flex;gap:7px}
+.lang button{padding:10px 15px;border:1px solid #b51226;border-radius:7px;background:white;color:#b51226}
+.lang button.active{background:#b51226;color:white}
 nav{background:#171717;padding:15px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
-.hero{min-height:260px;background:linear-gradient(90deg,#fff 0%,#fff8f8dd 48%,#00000010),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;display:flex;align-items:center;padding:35px 5%}
-.hero h1{font-size:38px;color:#b51226}
-.hero p{font-size:21px;font-weight:bold}
-.primary{background:#b51226;color:white;border:0;border-radius:25px;padding:13px 28px;font-size:16px;font-weight:bold}
+.hero{min-height:240px;background:linear-gradient(90deg,#fff 0%,#fff8f8dd 48%,#00000010),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;display:flex;align-items:center;padding:35px 5%}
+.hero h1{font-size:35px;color:#b51226}
+.hero p{font-size:20px;font-weight:bold}
 .categories,.products-section{padding:25px 3%}
 .heading{font-size:25px;color:#b51226;border-bottom:3px solid #b51226;padding-bottom:10px}
 .category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.category{background:white;padding:18px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.category{background:white;padding:15px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
 .category img{width:100%;height:100px;object-fit:cover;border-radius:8px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:white;border:1px solid #eee;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px;box-shadow:0 2px 8px #ddd}
@@ -45,8 +46,16 @@ nav a{color:white;text-decoration:none;font-weight:bold}
 .remove{color:#b51226;border:0;background:none;font-size:20px}
 .total{font-size:23px;font-weight:bold;color:#b51226;text-align:right;padding:15px 0}
 .whatsapp{width:100%;padding:15px;background:#08ae50;color:white;border:0;border-radius:8px;font-size:18px;font-weight:bold}
-footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:25px}
 .status{padding:12px;margin:12px 3%;background:#fff3cd;border-radius:8px}
+.account{background:white;margin:20px 3%;padding:20px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.account input{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px}
+.account button{margin:5px 5px 5px 0}
+footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:25px}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .search input{border-radius:0 8px 8px 0}
+[dir="rtl"] .search button{border-radius:8px 0 0 8px}
+[dir="rtl"] .cartitem{flex-direction:row}
+[dir="rtl"] .hero{background-position:center}
 @media(max-width:700px){
 .products{grid-template-columns:repeat(2,1fr)}
 .card img{height:145px}
@@ -62,64 +71,96 @@ nav{gap:15px}
 <body>
 
 <div class="top">
-<span>🚚 Free Delivery in Saudi Arabia</span>
-<span>👑 Best Quality | Best Prices</span>
+<span id="delivery">🚚 Free Delivery in Saudi Arabia</span>
+<span id="quality">👑 Best Quality | Best Prices</span>
 </div>
 
 <header>
 <div class="logo">🛍️ Salman <span>Shopping Centre</span></div>
+
 <div class="search">
 <input id="search" placeholder="Search products..." oninput="render()">
 <button onclick="render()">🔍</button>
 </div>
-<button class="primary" onclick="toggleLanguage()">English / العربية</button>
-<div class="carttop">🛒 My Cart (<span id="count">0</span>)</div>
+
+<div class="lang">
+<button id="englishBtn" class="active" onclick="setLanguage('en')">English</button>
+<button id="arabicBtn" onclick="setLanguage('ar')">العربية</button>
+</div>
+
+<button class="primary" onclick="document.getElementById('account').scrollIntoView()">
+<span id="accountButton">Login / Sign Up</span>
+</button>
+
+<div class="carttop">🛒 <span id="cartLabel">My Cart</span> (<span id="count">0</span>)</div>
 </header>
 
 <nav>
-<a href="#">⌂ Home</a>
-<a href="#categories">👔 Categories</a>
-<a href="#all">🏷️ Products</a>
-<a href="#cart">🛒 Cart</a>
+<a href="#" id="homeNav">⌂ Home</a>
+<a href="#categories" id="categoryNav">Categories</a>
+<a href="#all" id="productNav">Products</a>
+<a href="#cart" id="cartNav">Cart</a>
+<a href="#account" id="loginNav">Account</a>
 </nav>
 
 <section class="hero">
 <div>
-<h1>Salman Shopping Centre</h1>
-<p>Fashion for the Whole Family</p>
-<p>Shop Smart • Look Great • Live Better</p>
-<button class="primary" onclick="document.getElementById('all').scrollIntoView()">Shop Now →</button>
+<h1 id="heroTitle">Salman Shopping Centre</h1>
+<p id="heroText">Fashion for the Whole Family</p>
+<p id="heroText2">Shop Smart • Look Great • Live Better</p>
+<button class="primary" onclick="document.getElementById('all').scrollIntoView()" id="shopBtn">Shop Now →</button>
 </div>
 </section>
 
 <section class="categories" id="categories">
-<h2 class="heading">Shop By Categories</h2>
+<h2 class="heading" id="categoryHeading">Shop By Categories</h2>
 <div class="category-grid">
-<div class="category"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>Men's Fashion</h3></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400"><h3>Women's Fashion</h3></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=400"><h3>Kids Fashion</h3></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"><h3>Electronics</h3></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>Watches</h3></div>
-<div class="category"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400"><h3>Perfumes</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3 data-en="Men's Fashion" data-ar="أزياء رجالية">Men's Fashion</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400"><h3 data-en="Women's Fashion" data-ar="أزياء نسائية">Women's Fashion</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=400"><h3 data-en="Kids Fashion" data-ar="أزياء الأطفال">Kids Fashion</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"><h3 data-en="Electronics" data-ar="إلكترونيات">Electronics</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3 data-en="Watches" data-ar="ساعات">Watches</h3></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400"><h3 data-en="Perfumes" data-ar="عطور">Perfumes</h3></div>
 </div>
 </section>
 
 <section class="products-section" id="all">
-<h2 class="heading">⭐ Featured Products</h2>
+<h2 class="heading" id="productHeading">⭐ Featured Products</h2>
 <div id="message" class="status">Loading products...</div>
 <div class="products" id="productList"></div>
 </section>
 
 <section class="cartbox" id="cart">
-<h2 class="heading">🛒 My Shopping Cart</h2>
+<h2 class="heading" id="cartHeading">🛒 My Shopping Cart</h2>
 <div id="cartItems">Your cart is empty.</div>
-<div class="total">Total: SAR <span id="total">0</span></div>
-<button class="whatsapp" onclick="orderWhatsApp()">Order on WhatsApp</button>
+<div class="total"><span id="totalLabel">Total:</span> SAR <span id="total">0</span></div>
+<button class="whatsapp" onclick="orderWhatsApp()" id="orderButton">Order on WhatsApp</button>
+</section>
+
+<section class="account" id="account">
+<h2 class="heading" id="accountHeading">Customer Account</h2>
+
+<div id="loginArea">
+<p id="loginDescription">Login or create your customer account.</p>
+<input type="email" id="email" placeholder="Email Address">
+<input type="password" id="password" placeholder="Password">
+
+<button class="primary" onclick="signUp()" id="signupBtn">Create Account</button>
+<button class="primary" onclick="signIn()" id="signinBtn">Login</button>
+</div>
+
+<div id="userArea" style="display:none">
+<p id="welcomeText">You are logged in.</p>
+<p id="userEmail"></p>
+<button class="primary" onclick="signOut()" id="logoutBtn">Logout</button>
+</div>
+
+<p id="authMessage"></p>
 </section>
 
 <footer>
 <h3>Salman Shopping Centre ❤️</h3>
-<p>Secure Shopping | Easy Returns | Customer Support</p>
+<p id="footerText">Secure Shopping | Easy Returns | Customer Support</p>
 <p>Thank you for shopping with us!</p>
 </footer>
 
@@ -127,157 +168,359 @@ nav{gap:15px}
 const SUPABASE_URL = "https://yufamlgqimqbtnqfrnhp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LKtBK0w7oF5OFKtObvLlyA_92o-jlq1";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let products = [];
 let cart = [];
+let language = localStorage.getItem("ssc_language") || "en";
+let currentUser = null;
 
-async function loadProducts() {
-  const message = document.getElementById("message");
-  message.textContent = "Loading products...";
+const translations = {
+en:{
+delivery:"🚚 Free Delivery in Saudi Arabia",
+quality:"👑 Best Quality | Best Prices",
+search:"Search products...",
+cart:"My Cart",
+home:"⌂ Home",
+categories:"Categories",
+products:"Products",
+account:"Account",
+hero:"Fashion for the Whole Family",
+hero2:"Shop Smart • Look Great • Live Better",
+shop:"Shop Now →",
+categoryHeading:"Shop By Categories",
+productHeading:"⭐ Featured Products",
+cartHeading:"🛒 My Shopping Cart",
+empty:"Your cart is empty.",
+total:"Total:",
+order:"Order on WhatsApp",
+accountHeading:"Customer Account",
+loginDescription:"Login or create your customer account.",
+email:"Email Address",
+password:"Password",
+signup:"Create Account",
+signin:"Login",
+logout:"Logout",
+welcome:"You are logged in.",
+footer:"Secure Shopping | Easy Returns | Customer Support",
+loading:"Loading products...",
+loaded:"Products loaded successfully!",
+noProducts:"No active products found.",
+noResults:"No products found.",
+add:"🛒 Add to Cart",
+out:"Out of Stock",
+stock:"Stock:",
+size:"Size",
+limit:"Available stock limit reached.",
+needLogin:"Please login before placing your order.",
+needProducts:"Please add products first.",
+signupSuccess:"Account created. Check your email if verification is required.",
+loginSuccess:"Login successful!",
+logoutSuccess:"Logged out successfully.",
+emailRequired:"Please enter email and password.",
+error:"Error: "
+},
+ar:{
+delivery:"🚚 توصيل مجاني في المملكة العربية السعودية",
+quality:"👑 أفضل جودة | أفضل الأسعار",
+search:"ابحث عن المنتجات...",
+cart:"سلة التسوق",
+home:"⌂ الرئيسية",
+categories:"الأقسام",
+products:"المنتجات",
+account:"حسابي",
+hero:"أزياء لجميع أفراد العائلة",
+hero2:"تسوق بذكاء • تألق • عش أفضل",
+shop:"تسوق الآن ←",
+categoryHeading:"تسوق حسب الأقسام",
+productHeading:"⭐ المنتجات المميزة",
+cartHeading:"🛒 سلة التسوق",
+empty:"سلة التسوق فارغة.",
+total:"الإجمالي:",
+order:"اطلب عبر واتساب",
+accountHeading:"حساب العميل",
+loginDescription:"سجل الدخول أو أنشئ حسابك.",
+email:"البريد الإلكتروني",
+password:"كلمة المرور",
+signup:"إنشاء حساب",
+signin:"تسجيل الدخول",
+logout:"تسجيل الخروج",
+welcome:"تم تسجيل دخولك.",
+footer:"تسوق آمن | إرجاع سهل | خدمة العملاء",
+loading:"جاري تحميل المنتجات...",
+loaded:"تم تحميل المنتجات بنجاح!",
+noProducts:"لا توجد منتجات نشطة.",
+noResults:"لم يتم العثور على منتجات.",
+add:"🛒 أضف إلى السلة",
+out:"نفد المخزون",
+stock:"المخزون:",
+size:"المقاس",
+limit:"تم الوصول إلى حد المخزون المتاح.",
+needLogin:"يرجى تسجيل الدخول قبل إتمام الطلب.",
+needProducts:"يرجى إضافة منتجات أولاً.",
+signupSuccess:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب التأكيد.",
+loginSuccess:"تم تسجيل الدخول بنجاح!",
+logoutSuccess:"تم تسجيل الخروج بنجاح.",
+emailRequired:"يرجى إدخال البريد الإلكتروني وكلمة المرور.",
+error:"خطأ: "
+}
+};
 
-  try {
-    const { data, error } = await db
-      .from("products")
-      .select("id,name,price,old_price,image_url,category,stock,description,is_active")
-      .eq("is_active", true)
-      .order("created_at", { ascending: false });
+function t(key){return translations[language][key] || key;}
 
-    if (error) throw error;
+function setLanguage(lang){
+language = lang;
+localStorage.setItem("ssc_language",lang);
 
-    products = data || [];
-    render();
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    message.textContent = products.length
-      ? "Products loaded successfully!"
-      : "No active products found.";
+document.getElementById("englishBtn").classList.toggle("active",lang==="en");
+document.getElementById("arabicBtn").classList.toggle("active",lang==="ar");
 
-  } catch (error) {
-    console.error(error);
-    message.textContent = "Error loading products: " + error.message +
-      ". Check your Supabase SELECT policy.";
-  }
+document.getElementById("delivery").textContent=t("delivery");
+document.getElementById("quality").textContent=t("quality");
+document.getElementById("search").placeholder=t("search");
+document.getElementById("cartLabel").textContent=t("cart");
+document.getElementById("homeNav").textContent=t("home");
+document.getElementById("categoryNav").textContent=t("categories");
+document.getElementById("productNav").textContent=t("products");
+document.getElementById("cartNav").textContent=t("cart");
+document.getElementById("loginNav").textContent=t("account");
+document.getElementById("heroText").textContent=t("hero");
+document.getElementById("heroText2").textContent=t("hero2");
+document.getElementById("shopBtn").textContent=t("shop");
+document.getElementById("categoryHeading").textContent=t("categoryHeading");
+document.getElementById("productHeading").textContent=t("productHeading");
+document.getElementById("cartHeading").textContent=t("cartHeading");
+document.getElementById("totalLabel").textContent=t("total");
+document.getElementById("orderButton").textContent=t("order");
+document.getElementById("accountHeading").textContent=t("accountHeading");
+document.getElementById("loginDescription").textContent=t("loginDescription");
+document.getElementById("email").placeholder=t("email");
+document.getElementById("password").placeholder=t("password");
+document.getElementById("signupBtn").textContent=t("signup");
+document.getElementById("signinBtn").textContent=t("signin");
+document.getElementById("logoutBtn").textContent=t("logout");
+document.getElementById("welcomeText").textContent=t("welcome");
+document.getElementById("footerText").textContent=t("footer");
+
+document.querySelectorAll("[data-en]").forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+
+document.getElementById("heroTitle").textContent="Salman Shopping Centre";
+
+document.getElementById("accountButton").textContent=
+currentUser ? (lang==="ar"?"حسابي":"My Account") : "Login / Sign Up";
+
+render();
+updateCart();
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
-function render() {
-  const q = document.getElementById("search").value.toLowerCase();
-  const list = document.getElementById("productList");
+async function loadProducts(){
+const message=document.getElementById("message");
+message.textContent=t("loading");
 
-  const filtered = products.filter(p =>
-    String(p.name || "").toLowerCase().includes(q)
-  );
+try{
+const {data,error}=await db
+.from("products")
+.select("*")
+.eq("is_active",true)
+.order("created_at",{ascending:false});
 
-  if (!filtered.length) {
-    list.innerHTML = "<p>No products found.</p>";
-    return;
-  }
+if(error) throw error;
 
-  list.innerHTML = filtered.map(p => {
-    const soldOut = Number(p.stock) <= 0;
-    const old = p.old_price != null
-      ? `<span class="old">SAR ${escapeHTML(p.old_price)}</span>` : "";
+products=data||[];
+render();
 
-    return `
-      <div class="card">
-        ${p.image_url
-          ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}">`
-          : `<div style="height:145px;background:#eee;display:grid;place-items:center">No image</div>`}
-        <h3>${escapeHTML(p.name)}</h3>
-        <div class="price">SAR ${escapeHTML(p.price)} ${old}</div>
-        <p>${escapeHTML(p.category || "")}</p>
-        <p>Stock: ${Number(p.stock) || 0}</p>
-        ${p.description ? `<p>${escapeHTML(p.description)}</p>` : ""}
-        <select id="size${p.id}">
-          <option value="S">S</option>
-          <option value="M">M</option>
-          <option value="L">L</option>
-          <option value="XL">XL</option>
-        </select>
-        <button class="add" ${soldOut ? "disabled" : ""}
-          onclick="addCart(${Number(p.id)})">
-          ${soldOut ? "Out of Stock" : "🛒 Add to Cart"}
-        </button>
-      </div>`;
-  }).join("");
+message.textContent=products.length?t("loaded"):t("noProducts");
+
+}catch(error){
+console.error(error);
+message.textContent=t("error")+error.message;
+}
 }
 
-function addCart(id) {
-  const p = products.find(x => Number(x.id) === id);
-  if (!p || Number(p.stock) <= 0) return;
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const list=document.getElementById("productList");
 
-  const quantity = cart.filter(x => Number(x.id) === id).length;
-  if (quantity >= Number(p.stock)) {
-    alert("Available stock limit reached.");
-    return;
-  }
+const filtered=products.filter(p=>
+String(language==="ar"?(p.name_ar||p.name):p.name||"")
+.toLowerCase().includes(q)
+);
 
-  const size = document.getElementById("size" + id).value;
-  cart.push({...p, size});
-  updateCart();
+if(!filtered.length){
+list.innerHTML="<p>"+t("noResults")+"</p>";
+return;
 }
 
-function updateCart() {
-  document.getElementById("count").textContent = cart.length;
+list.innerHTML=filtered.map(p=>{
+const soldOut=Number(p.stock)<=0;
+const name=language==="ar"?(p.name_ar||p.name):p.name;
+const old=p.old_price!=null?
+`<span class="old">SAR ${escapeHTML(p.old_price)}</span>`:"";
 
-  document.getElementById("cartItems").innerHTML =
-    cart.length ? cart.map((p,i) => `
-      <div class="cartitem">
-        <span>${escapeHTML(p.name)} (${escapeHTML(p.size)}) - SAR ${p.price}</span>
-        <button class="remove" onclick="removeItem(${i})">✖</button>
-      </div>
-    `).join("") : "Your cart is empty.";
-
-  document.getElementById("total").textContent =
-    cart.reduce((s,p) => s + Number(p.price), 0);
+return `
+<div class="card">
+${p.image_url?
+`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(name)}">`:
+`<div style="height:145px;background:#eee;display:grid;place-items:center">No image</div>`}
+<h3>${escapeHTML(name)}</h3>
+<div class="price">SAR ${escapeHTML(p.price)} ${old}</div>
+<p>${escapeHTML(p.category||"")}</p>
+<p>${t("stock")} ${Number(p.stock)||0}</p>
+${p.description?`<p>${escapeHTML(p.description)}</p>`:""}
+<select id="size${p.id}">
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<button class="add" ${soldOut?"disabled":""}
+onclick="addCart(${Number(p.id)})">
+${soldOut?t("out"):t("add")}
+</button>
+</div>`;
+}).join("");
 }
 
-function removeItem(i) {
-  cart.splice(i,1);
-  updateCart();
+function addCart(id){
+const p=products.find(x=>Number(x.id)===id);
+if(!p||Number(p.stock)<=0)return;
+
+const quantity=cart.filter(x=>Number(x.id)===id).length;
+if(quantity>=Number(p.stock)){
+alert(t("limit"));
+return;
 }
 
-function orderWhatsApp() {
-  if (!cart.length) {
-    alert("Please add products first.");
-    return;
-  }
-
-  let message = "Hello Salman Shopping Centre! I want to order:\n";
-
-  cart.forEach(p => {
-    message += p.name + " - " + p.size + " - SAR " + p.price + "\n";
-  });
-
-  message += "Total: SAR " +
-    cart.reduce((s,p) => s + Number(p.price), 0);
-
-  window.open(
-    "https://wa.me/966570353472?text=" +
-    encodeURIComponent(message),
-    "_blank"
-  );
+const size=document.getElementById("size"+id).value;
+cart.push({...p,size});
+updateCart();
 }
 
-function toggleLanguage() {
-  document.documentElement.dir =
-    document.documentElement.dir === "rtl" ? "ltr" : "rtl";
+function updateCart(){
+document.getElementById("count").textContent=cart.length;
+
+document.getElementById("cartItems").innerHTML=
+cart.length?cart.map((p,i)=>{
+const name=language==="ar"?(p.name_ar||p.name):p.name;
+return `
+<div class="cartitem">
+<span>${escapeHTML(name)} (${escapeHTML(p.size)}) - SAR ${escapeHTML(p.price)}</span>
+<button class="remove" onclick="removeItem(${i})">✖</button>
+</div>`;
+}).join(""):t("empty");
+
+document.getElementById("total").textContent=
+cart.reduce((s,p)=>s+Number(p.price),0);
 }
 
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+async function signUp(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("authMessage");
+
+if(!email||!password){msg.textContent=t("emailRequired");return;}
+if(password.length<6){msg.textContent="Password must be at least 6 characters.";return;}
+
+msg.textContent="...";
+
+const {data,error}=await db.auth.signUp({email,password});
+
+if(error){
+msg.textContent=t("error")+error.message;
+return;
+}
+
+msg.textContent=t("signupSuccess");
+if(data.session) setUser(data.session.user);
+}
+
+async function signIn(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("authMessage");
+
+if(!email||!password){msg.textContent=t("emailRequired");return;}
+
+const {data,error}=await db.auth.signInWithPassword({email,password});
+
+if(error){
+msg.textContent=t("error")+error.message;
+return;
+}
+
+msg.textContent=t("loginSuccess");
+setUser(data.user);
+}
+
+async function signOut(){
+const {error}=await db.auth.signOut();
+if(error){
+document.getElementById("authMessage").textContent=t("error")+error.message;
+return;
+}
+setUser(null);
+document.getElementById("authMessage").textContent=t("logoutSuccess");
+}
+
+function setUser(user){
+currentUser=user;
+document.getElementById("loginArea").style.display=user?"none":"block";
+document.getElementById("userArea").style.display=user?"block":"none";
+document.getElementById("userEmail").textContent=user?user.email:"";
+document.getElementById("accountButton").textContent=
+user?(language==="ar"?"حسابي":"My Account"):"Login / Sign Up";
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+setUser(session?.user||null);
+});
+
+async function orderWhatsApp(){
+if(!cart.length){
+alert(t("needProducts"));
+return;
+}
+
+const {data}=await db.auth.getSession();
+if(!data.session){
+alert(t("needLogin"));
+document.getElementById("account").scrollIntoView();
+return;
+}
+
+let message="Hello Salman Shopping Centre! I want to order:\n";
+
+cart.forEach(p=>{
+const name=language==="ar"?(p.name_ar||p.name):p.name;
+message+=name+" - "+p.size+" - SAR "+p.price+"\n";
+});
+
+message+="Total: SAR "+cart.reduce((s,p)=>s+Number(p.price),0);
+
+window.open(
+"https://wa.me/966570353472?text="+encodeURIComponent(message),
+"_blank"
+);
+}
+
+setLanguage(language);
 loadProducts();
 </script>
-
 </body>
 </html>
